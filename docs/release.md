@@ -2,7 +2,7 @@
 
 ## 版本
 
-当前版本：`0.1.0`。`package.json` 与发布 tag 必须一致（`v0.1.0`）。
+当前版本：`0.1.1`。`package.json` 与发布 tag 必须一致（`v0.1.1`）。
 
 ## CI
 
@@ -66,8 +66,8 @@ env:
 
 > 要求：npm CLI ≥ 11.5.1、Node ≥ 22.14、GitHub 托管 runner。工作流已自动升级 npm。
 >
-> `0.1.0` 已手动发布，因此推送 `v0.1.0` tag 时工作流会检测到版本已存在并跳过 publish，仅验证流程。
-> 后续新版本才会真正走 OIDC 发布；`0.1.0` 本身没有 provenance，从下一个版本开始生成。
+> `0.1.0` 为手动发布；`0.1.1` 已通过 OIDC 成功发布并生成 provenance（SLSA v1），
+> 验证了 Trusted Publisher 配置正确。后续版本无需任何 npm token。
 
 ## 发布新版本
 
