@@ -1,7 +1,7 @@
 {
   "name": "exchange-owa-mcp",
-  "version": "0.3.0",
-  "description": "MCP server for on-premises Exchange (EWS): mail search, drafts, sending, attachments",
+  "version": "0.1.0",
+  "description": "MCP server for on-premises Exchange (EWS): 19 mail, attachment and mailbox tools",
   "type": "module",
   "license": "MIT",
   "engines": {
@@ -13,17 +13,18 @@
   "files": [
     "dist",
     "README.md",
-    "README.en.md",
     "CHANGELOG.md",
     "LICENSE"
   ],
   "mcpName": "io.github.rengy/exchange-owa-mcp",
   "keywords": [
     "mcp",
+    "model-context-protocol",
     "exchange",
     "ews",
     "outlook",
-    "email"
+    "email",
+    "mailbox"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -34,7 +35,9 @@
     "test:watch": "vitest",
     "lint": "biome check .",
     "format": "biome format --write .",
-    "prepublishOnly": "npm run build && npm test"
+    "prepublishOnly": "npm run build && npm test",
+    "check": "npm run lint && npm run typecheck && npm run test",
+    "prepack": "npm run build"
   },
   "dependencies": {
     "@ewsjs/xhr": "^3.1.3",
@@ -59,5 +62,17 @@
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rengy/exchange-owa-mcp.git"
+  },
+  "homepage": "https://github.com/rengy/exchange-owa-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/rengy/exchange-owa-mcp/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

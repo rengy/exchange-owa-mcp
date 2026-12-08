@@ -1,5 +1,8 @@
 # exchange-owa-mcp
 
+[![CI](https://github.com/rengy/exchange-owa-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/rengy/exchange-owa-mcp/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/exchange-owa-mcp.svg)](https://www.npmjs.com/package/exchange-owa-mcp)
+
 > 基于 Model Context Protocol (MCP) 的 Exchange 邮件服务。通过 Exchange Web Services (EWS)
 > 为 LLM / Agent 提供受控的邮件读写、附件处理与邮箱管理能力。
 
@@ -126,11 +129,12 @@ Streamable HTTP：
 
 ```bash
 npm install
-npm run typecheck
-npm run test
+npm run check        # lint + typecheck + test
 npm run build
 npm run dev -- --print-tools
 ```
+
+CI 见 `.github/workflows/ci.yml`（Node 22/24）；npm 发布流程见 [docs/release.md](./docs/release.md)。
 
 ## 设计文档
 
@@ -142,6 +146,7 @@ npm run dev -- --print-tools
 | [docs/m1-acceptance.md](./docs/m1-acceptance.md) | M1 真实邮箱验收记录（连接耗时、TLS/证书结论） |
 | [docs/m2-acceptance.md](./docs/m2-acceptance.md) | M2 真实邮箱验收记录（5 个核心工具、草稿/发送、附件、错误路径） |
 | [docs/m3-acceptance.md](./docs/m3-acceptance.md) | M3 真实邮箱验收记录（19 个工具、文件夹/草稿/移动/标记/删除） |
+| [docs/release.md](./docs/release.md) | CI、npm 发布流程与 tag 规范 |
 
 ## 排障
 
