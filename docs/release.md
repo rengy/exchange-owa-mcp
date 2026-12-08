@@ -4,6 +4,8 @@
 
 当前版本：`0.1.2`。`package.json` 与发布 tag 必须一致（`v0.1.2`）。
 
+> `0.1.0` / `0.1.1` 已从 npm 撤下，`0.1.2` 是当前唯一公开版本；GitHub 上仍保留对应 tag 作为历史记录。
+
 ## CI
 
 `.github/workflows/ci.yml` 在 push / PR 到 `main` 时运行：
