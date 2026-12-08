@@ -38,7 +38,7 @@ describe('loadConfig', () => {
     expect(config.http.port).toBe(3000);
     expect(config.http.path).toBe('/mcp');
     expect(config.tools.mode).toBe('standard');
-    expect(config.tools.toolsets).toEqual(['core', 'attachments']);
+    expect(config.tools.toolsets).toEqual(['core', 'discovery', 'attachments']);
     expect(config.ews.verifySsl).toBe(true);
     expect(config.timezone).toBe('Asia/Shanghai');
   });

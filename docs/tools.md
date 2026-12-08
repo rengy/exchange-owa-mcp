@@ -5,7 +5,7 @@
 > 版本 v0.2（2026-12-08 评审确认：去 SSE、`delivery` 参数、`EWS_MCP_*`、单账号、19 个工具）。
 >
 > **实现进度（M3，2026-12-08）**：19 个工具全部实现并通过真实邮箱验收。
-> 默认 `mode=standard` 注册 8 个（core + attachments）；`mode=full` 注册 19 个。
+> 默认 `mode=standard` 注册 12 个（core + discovery + attachments）；`mode=full` 注册 19 个。
 
 ---
 
@@ -33,10 +33,10 @@
 | 18 | `mark_emails` | mailbox | standard | — | — | ✓ | 扩展 |
 | 19 | `delete_emails` | core | full | — | ✓ | ✓ | 扩展 |
 
-契约目标：`core + attachments`、`mode=standard` → **8 个**工具
+契约目标：`core + discovery + attachments`、`mode=standard` → **12 个**工具
 （`list_emails` `get_email` `send_email` `send_reply` `send_forward` `list_folders`
 `resolve_recipients` `get_account_info` `test_connection` `download_attachment`）。
-M3 实际注册：默认 8 个，`mode=full` 19 个。
+M3 实际注册：默认 12 个，`mode=full` 19 个。
 
 ---
 
@@ -383,10 +383,10 @@ EWS：`ExchangeService.ResolveName(name, ...)`，单次最多 20 个。
   "auth_type": "ntlm",
   "tls_mode": "default",
   "mode": "standard",
-  "toolsets": ["core", "attachments"],
-  "registered_tools": 8,
+  "toolsets": ["core", "discovery", "attachments"],
+  "registered_tools": 12,
   "timezone": "Asia/Shanghai",
-  "version": "0.1.4"
+  "version": "0.1.5"
 }
 ```
 
@@ -600,8 +600,9 @@ EWS：`ExchangeService.ResolveName(name, ...)`，单次最多 20 个。
 | `update_draft` `send_draft` `create_folder` `rename_folder` `move_emails` `mark_emails` | — | ✓ | ✓ |
 | `delete_emails` `delete_folder` `empty_folder` | — | — | ✓ |
 
-**默认配置**（`mode=standard`、`toolsets=core,attachments`）应注册 8 个：
-`list_emails` `get_email` `send_email` `send_reply` `send_forward` `download_attachment`
+**默认配置**（`mode=standard`、`toolsets=core,discovery,attachments`）应注册 12 个：
+`list_emails` `get_email` `send_email` `send_reply` `send_forward` `list_folders`
+`resolve_recipients` `get_account_info` `test_connection` `download_attachment`
 `update_draft` `send_draft`。
 
 > 验收以 `exchange-owa-mcp --print-tools` 的 JSON 输出与上表逐项比对；CI 中用快照测试锁定。

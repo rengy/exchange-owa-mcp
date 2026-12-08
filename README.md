@@ -8,7 +8,7 @@
 
 **当前状态：M3 已实现**（19 个工具全部完成）：8 个 core 工具、4 个 discovery 工具、
 1 个 attachments 工具、6 个 mailbox 工具。`mode=full` 注册全部 19 个；默认 `standard`
-且 toolsets 为 `core,attachments` 时注册 **8 个**。
+且 toolsets 为 `core,discovery,attachments` 时注册 **12 个**。
 
 ## 快速开始
 
@@ -116,7 +116,7 @@ Streamable HTTP：
 | `EWS_MCP_VERIFY_SSL` | 默认 `true`；设为 `false` 才跳过证书校验 |
 | `EWS_MCP_CA_FILE` | 自定义 CA（PEM） |
 | `EWS_MCP_MODE` | `read-only` / `standard` / `full` |
-| `EWS_MCP_TOOLSETS` | 可选 `core,discovery,attachments,mailbox`；默认 `core,attachments` |
+| `EWS_MCP_TOOLSETS` | 可选 `core,discovery,attachments,mailbox`；默认 `core,discovery,attachments` |
 | `EWS_MCP_TRANSPORT` | `stdio` / `http` |
 | `EWS_MCP_AUTH_TOKEN` | HTTP Bearer 令牌 |
 | `EWS_MCP_ALLOWED_UPLOAD_DIRS` | 附件本地路径白名单（逗号分隔）；stdio 默认 `~,cwd`，HTTP 默认空 |

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.5 (2026-12-08)
+
+- 默认 toolsets 调整为 **core + discovery + attachments**：`standard` 默认注册 **12 个**，
+  `read-only` 7 个，`full` 13 个；显式启用 mailbox 后仍为 19 个全量。
+- 保留 0.1.4 的工具集分类：core 8 个（含 `update_draft` / `send_draft` / `delete_emails`），mailbox 6 个。
+
 ## 0.1.4 (2026-12-08)
 
 - 工具集调整：`update_draft`、`send_draft`、`delete_emails` 从 mailbox 移入 **core**；mailbox 剩余 6 个工具。
