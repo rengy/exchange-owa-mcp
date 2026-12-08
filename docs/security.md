@@ -17,12 +17,15 @@ npm run check
 npm audit --audit-level=high
 ```
 
-## Dependency review 默认关闭
+## Dependency review 启用条件
 
-GitHub 的 Dependency Graph / dependency-review API 必须先在仓库开启；当前仓库未开启，API 返回 403，
-因此该作业默认跳过。开启方式：
+`Dependency review` 由仓库变量 `ENABLE_DEPENDENCY_REVIEW` 控制；当前仓库已启用 Dependency Graph 并设置为 `true`，
+PR 会正常执行。新仓库或 fork 需要重新配置：
 
 1. 仓库 Settings → Code security and analysis → **Dependency graph** → Enable。
 2. Settings → Secrets and variables → Actions → Variables → 新建 `ENABLE_DEPENDENCY_REVIEW=true`。
 
 之后新开的 PR 会自动运行 `Dependency review`。
+
+验证记录（2026-12-08）：临时 PR #2 中 CodeQL、npm audit、Dependency review 均通过；
+`is-number` 仅用于测试依赖差异，未合并到 main。
