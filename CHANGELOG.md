@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 (2026-12-08)
+
+- LICENSE 版权署名改为 `rengy`，不再使用真实姓名。
+- `package.json` 增加 `author: rengy`。
+
 ## 0.1.1 (2026-12-08)
 
 - 发布流程迁移到 npm Trusted Publishing（OIDC），不再依赖 `NPM_TOKEN`。
