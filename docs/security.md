@@ -27,3 +27,21 @@ npm audit --audit-level=high
 
 验证记录（2026-12-08）：临时 PR #2 中 CodeQL、npm audit、Dependency review 均通过；
 `is-number` 仅用于测试依赖差异，未合并到 main。
+
+## 仓库设置现状（2026-12-08）
+
+| 设置 | 状态 |
+|:---|:---|
+| Dependency Graph | 已启用 |
+| Secret scanning / push protection | 已启用 |
+| Actions 默认权限 | 只读（`read`） |
+| Actions Secrets | 无（发布使用 OIDC） |
+| Dependabot alerts / security updates | 未启用（当前 token 无管理员权限） |
+| `main` 分支保护 | 未配置 |
+| 遗留变量 `ENABLE_DEPENDENCY_REVIEW` | 仍存在但已不使用（需管理员删除） |
+
+建议由仓库管理员：
+
+1. Settings → Code security and analysis：启用 **Dependabot alerts** 与 **Dependabot security updates**。
+2. Settings → Rules：为 `main` 增加 ruleset，要求 PR、CI/Security 检查通过后再合并。
+3. Settings → Secrets and variables → Actions → Variables：删除遗留变量 `ENABLE_DEPENDENCY_REVIEW`。
