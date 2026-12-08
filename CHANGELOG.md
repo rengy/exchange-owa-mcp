@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 (2026-12-08)
+
+- 发布流程迁移到 npm Trusted Publishing（OIDC），不再依赖 `NPM_TOKEN`。
+- 发布工作流支持“版本已存在则跳过”，可在手动发布后补 tag。
+- GitHub Actions 升级到 `checkout@v7` / `setup-node@v7`。
+
 ## 0.1.0 (2026-12-08)
 
 首个公开版本：M1–M3 全部交付，共 19 个工具。
