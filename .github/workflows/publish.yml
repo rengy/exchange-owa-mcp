@@ -63,5 +63,20 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Check whether this version is already published
+        id: published
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          if npm view "exchange-owa-mcp@${VERSION}" version >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish
+        if: steps.published.outputs.exists != 'true'
         run: npm publish --provenance --access public
+
+      - name: Skip (already published)
+        if: steps.published.outputs.exists == 'true'
+        run: echo "Version already exists on npm; skipping publish."
