@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { detailToStructured } from '../shared/email-dto.js';
 import { ok } from '../shared/result.js';
+import { formatEmailDetail } from '../shared/text-format.js';
 import type { ToolDefinition } from '../types.js';
 
 const inputSchema = z.object({
@@ -74,8 +75,7 @@ export const getEmailTool: ToolDefinition = {
       args.folder,
     );
 
-    const bodyNote = detail.body.truncated ? '（正文已截断）' : '';
-    const text = `邮件「${detail.subject}」，来自 ${detail.sender.email}，${detail.attachments.length} 个附件，正文 ${detail.body.chars} 字符${bodyNote}。`;
+    const text = formatEmailDetail(detail);
 
     return ok(text, {
       ...detailToStructured(detail),

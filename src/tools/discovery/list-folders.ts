@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { ok } from '../shared/result.js';
+import { formatFolderList } from '../shared/text-format.js';
 import type { ToolDefinition } from '../types.js';
 
 const inputSchema = z.object({
@@ -39,10 +40,7 @@ export const listFoldersTool: ToolDefinition = {
       depth: args.depth,
       includeCounts: args.include_counts,
     });
-    const text =
-      result.folders.length === 0
-        ? `文件夹 ${args.parent} 下没有子文件夹。`
-        : `列出 ${result.folders.length} 个文件夹（${args.parent}，深度 ${args.depth}）。`;
+    const text = formatFolderList(result.folders, args.parent, args.include_counts);
     return ok(text, {
       folders: result.folders.map((folder) => ({
         path: folder.path,

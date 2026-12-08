@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { ok } from '../shared/result.js';
+import { formatDownloadAttachment } from '../shared/text-format.js';
 import type { ToolDefinition } from '../types.js';
 
 const inputSchema = z
@@ -44,9 +45,7 @@ export const downloadAttachmentTool: ToolDefinition = {
       overwrite: args.overwrite,
       returnBase64: args.return_base64,
     });
-    const text = result.savedPath
-      ? `附件已保存：${result.savedPath}（${result.sizeBytes} 字节）。`
-      : `附件 ${result.name} 已读取（${result.sizeBytes} 字节，base64）。`;
+    const text = formatDownloadAttachment(result);
     return ok(text, {
       ...(result.savedPath ? { saved_path: result.savedPath } : {}),
       name: result.name,

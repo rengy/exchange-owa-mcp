@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { summaryToStructured } from '../shared/email-dto.js';
 import { ok } from '../shared/result.js';
 import { emailAddress } from '../shared/schemas.js';
+import { formatEmailList } from '../shared/text-format.js';
 import type { ToolDefinition } from '../types.js';
 
 const inputSchema = z
@@ -94,11 +95,7 @@ export const listEmailsTool: ToolDefinition = {
       previewChars: args.preview_chars,
     });
 
-    const text =
-      result.emails.length === 0
-        ? `没有找到符合条件的邮件（${result.folders.join('、')}）。`
-        : `找到 ${result.emails.length} 封邮件（${result.folders.join('、')}），` +
-          `第 ${args.page} 页${result.hasMore ? '，还有更多' : '，已到末页'}。`;
+    const text = formatEmailList(result.emails, result.folders, args.page, result.hasMore, result.total);
 
     return ok(text, {
       emails: result.emails.map(summaryToStructured),

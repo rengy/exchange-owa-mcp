@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3 (2026-12-08)
+
+- 修复数据类工具只返回摘要、纯文本客户端拿不到数据的问题：
+  `list_emails`、`get_email`、`list_folders`、`resolve_recipients`、`download_attachment`
+  的 `content[0].text` 现在包含明细（邮件主题/发件人/时间/`message_id`、正文、文件夹路径、匹配邮箱、附件路径与 SHA 等）。
+- `structuredContent` 保持原样，不影响结构化客户端与 UI。
+- 新增文本格式化单元测试；total 35 个用例。
+
 ## 0.1.2 (2026-12-08)
 
 - LICENSE 版权署名改为 `rengy`，不再使用真实姓名。

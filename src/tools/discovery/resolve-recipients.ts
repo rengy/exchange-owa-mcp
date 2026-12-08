@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { ok } from '../shared/result.js';
+import { formatRecipients } from '../shared/text-format.js';
 import type { ToolDefinition } from '../types.js';
 
 const inputSchema = z.object({
@@ -28,8 +29,7 @@ export const resolveRecipientsTool: ToolDefinition = {
   annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
   async handler(args, ctx) {
     const result = await ctx.mail.resolveRecipients(args.names);
-    const matched = result.results.filter((item) => item.matches.length > 0).length;
-    return ok(`解析 ${result.results.length} 个名称，${matched} 个有匹配。`, {
+    return ok(formatRecipients(result), {
       results: result.results.map((item) => ({
         input: item.input,
         matches: item.matches.map((match) => ({
