@@ -147,6 +147,7 @@ CI 见 `.github/workflows/ci.yml`（Node 22/24）；npm 发布流程见 [docs/re
 | [docs/m2-acceptance.md](./docs/m2-acceptance.md) | M2 真实邮箱验收记录（5 个核心工具、草稿/发送、附件、错误路径） |
 | [docs/m3-acceptance.md](./docs/m3-acceptance.md) | M3 真实邮箱验收记录（19 个工具、文件夹/草稿/移动/标记/删除） |
 | [docs/release.md](./docs/release.md) | CI、npm 发布流程与 tag 规范 |
+| [docs/security.md](./docs/security.md) | CodeQL、依赖审查与 npm audit |
 
 ## 排障
 
