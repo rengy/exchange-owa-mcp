@@ -17,15 +17,13 @@ npm run check
 npm audit --audit-level=high
 ```
 
-## Dependency review 启用条件
+## Dependency review
 
-`Dependency review` 由仓库变量 `ENABLE_DEPENDENCY_REVIEW` 控制；当前仓库已启用 Dependency Graph 并设置为 `true`，
-PR 会正常执行。新仓库或 fork 需要重新配置：
+所有 PR 都会运行 `Dependency review`。仓库需启用 Dependency Graph：
 
-1. 仓库 Settings → Code security and analysis → **Dependency graph** → Enable。
-2. Settings → Secrets and variables → Actions → Variables → 新建 `ENABLE_DEPENDENCY_REVIEW=true`。
+- Settings → Code security and analysis → **Dependency graph** → Enable
 
-之后新开的 PR 会自动运行 `Dependency review`。
+当前仓库已启用；新仓库或 fork 需要重新开启。
 
 验证记录（2026-12-08）：临时 PR #2 中 CodeQL、npm audit、Dependency review 均通过；
 `is-number` 仅用于测试依赖差异，未合并到 main。
