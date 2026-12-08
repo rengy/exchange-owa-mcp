@@ -5,7 +5,7 @@
 > 版本 v0.2（2026-12-08 评审确认：去 SSE、`delivery` 参数、`EWS_MCP_*`、单账号、19 个工具）。
 >
 > **实现进度（M3，2026-12-08）**：19 个工具全部实现并通过真实邮箱验收。
-> 默认 `mode=standard` 注册 10 个（core + discovery + attachments）；`mode=full` 注册 19 个。
+> 默认 `mode=standard` 注册 8 个（core + attachments）；`mode=full` 注册 19 个。
 
 ---
 
@@ -23,20 +23,20 @@
 | 8 | `get_account_info` | discovery | read-only | ✓ | — | ✓ | 扩展 |
 | 9 | `test_connection` | discovery | read-only | ✓ | — | ✓ | 扩展 |
 | 10 | `download_attachment` | attachments | read-only | ✓ | — | ✓ | 扩展（技能未实现） |
-| 11 | `update_draft` | mailbox | standard | — | — | — | 扩展 |
-| 12 | `send_draft` | mailbox | standard | — | — | — | 扩展 |
+| 11 | `update_draft` | core | standard | — | — | — | 扩展 |
+| 12 | `send_draft` | core | standard | — | — | — | 扩展 |
 | 13 | `create_folder` | mailbox | standard | — | — | ✓ | 扩展 |
 | 14 | `rename_folder` | mailbox | standard | — | — | ✓ | 扩展 |
 | 15 | `delete_folder` | mailbox | full | — | ✓ | ✓ | 扩展 |
 | 16 | `empty_folder` | mailbox | full | — | ✓ | ✓ | 扩展 |
 | 17 | `move_emails` | mailbox | standard | — | — | ✓ | 扩展 |
 | 18 | `mark_emails` | mailbox | standard | — | — | ✓ | 扩展 |
-| 19 | `delete_emails` | mailbox | full | — | ✓ | ✓ | 扩展 |
+| 19 | `delete_emails` | core | full | — | ✓ | ✓ | 扩展 |
 
-契约目标：`core + discovery + attachments`、`mode=standard` → **10 个**工具
+契约目标：`core + attachments`、`mode=standard` → **8 个**工具
 （`list_emails` `get_email` `send_email` `send_reply` `send_forward` `list_folders`
 `resolve_recipients` `get_account_info` `test_connection` `download_attachment`）。
-M3 实际注册：默认 10 个，`mode=full` 19 个。
+M3 实际注册：默认 8 个，`mode=full` 19 个。
 
 ---
 
@@ -383,10 +383,10 @@ EWS：`ExchangeService.ResolveName(name, ...)`，单次最多 20 个。
   "auth_type": "ntlm",
   "tls_mode": "default",
   "mode": "standard",
-  "toolsets": ["core", "discovery", "attachments"],
-  "registered_tools": 10,
+  "toolsets": ["core", "attachments"],
+  "registered_tools": 8,
   "timezone": "Asia/Shanghai",
-  "version": "0.1.0"
+  "version": "0.1.4"
 }
 ```
 
@@ -445,7 +445,7 @@ EWS：`ExchangeService.ResolveName(name, ...)`，单次最多 20 个。
 
 ### 3.11 `update_draft` — 修改草稿
 
-- **Toolset**：mailbox ｜ **注解**：写、非破坏、非幂等、openWorld
+- **Toolset**：core ｜ **注解**：写、非破坏、非幂等、openWorld
 
 | 字段 | 类型 | 必填 | 默认 | 说明 |
 |:---|:---|:---:|:---|:---|
@@ -464,7 +464,7 @@ EWS：`ExchangeService.ResolveName(name, ...)`，单次最多 20 个。
 
 ### 3.12 `send_draft` — 发送已有草稿
 
-- **Toolset**：mailbox ｜ **注解**：写、非破坏、非幂等、openWorld
+- **Toolset**：core ｜ **注解**：写、非破坏、非幂等、openWorld
 - **用途**：`delivery="draft"` 创建草稿 → 用户在 OWA 审阅 → 由 Agent 触发发送。
 
 | 字段 | 类型 | 必填 |
@@ -557,7 +557,7 @@ EWS：`ExchangeService.ResolveName(name, ...)`，单次最多 20 个。
 
 ### 3.19 `delete_emails` — 删除邮件
 
-- **Toolset**：mailbox ｜ **注解**：写、**破坏**、幂等、openWorld ｜ **可见性**：`full`
+- **Toolset**：core ｜ **注解**：写、**破坏**、幂等、openWorld ｜ **可见性**：`full`
 
 | 字段 | 类型 | 必填 | 默认 | 说明 |
 |:---|:---|:---:|:---|:---|
@@ -583,10 +583,10 @@ EWS：`ExchangeService.ResolveName(name, ...)`，单次最多 20 个。
 
 | 工具集（数量） | read-only | standard | full |
 |:---|:--:|:--:|:--:|
-| core（5） | 2 | 5 | 5 |
+| core（8） | 2 | 7 | 8 |
 | discovery（4） | 4 | 4 | 4 |
 | attachments（1） | 1 | 1 | 1 |
-| mailbox（9） | 0 | 6 | 9 |
+| mailbox（6） | 0 | 4 | 6 |
 | **合计** | **7** | **16** | **19** |
 
 **逐工具**
@@ -600,9 +600,9 @@ EWS：`ExchangeService.ResolveName(name, ...)`，单次最多 20 个。
 | `update_draft` `send_draft` `create_folder` `rename_folder` `move_emails` `mark_emails` | — | ✓ | ✓ |
 | `delete_emails` `delete_folder` `empty_folder` | — | — | ✓ |
 
-**默认配置**（`mode=standard`、`toolsets=core,discovery,attachments`）应注册 10 个：
-`list_emails` `get_email` `send_email` `send_reply` `send_forward` `list_folders`
-`resolve_recipients` `get_account_info` `test_connection` `download_attachment`。
+**默认配置**（`mode=standard`、`toolsets=core,attachments`）应注册 8 个：
+`list_emails` `get_email` `send_email` `send_reply` `send_forward` `download_attachment`
+`update_draft` `send_draft`。
 
 > 验收以 `exchange-owa-mcp --print-tools` 的 JSON 输出与上表逐项比对；CI 中用快照测试锁定。
 

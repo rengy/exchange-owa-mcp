@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.4 (2026-12-08)
+
+- 工具集调整：`update_draft`、`send_draft`、`delete_emails` 从 mailbox 移入 **core**；mailbox 剩余 6 个工具。
+- 默认启用 toolsets 改为 **core + attachments**；`standard` 默认注册 **8 个**工具，
+  `full` 默认注册 9 个；`discovery` 不再默认启用，需要时显式加入 `EWS_MCP_TOOLSETS`。
+- 同步更新文档、可见性矩阵与测试（35 个用例）。
+
 ## 0.1.3 (2026-12-08)
 
 - 修复数据类工具只返回摘要、纯文本客户端拿不到数据的问题：

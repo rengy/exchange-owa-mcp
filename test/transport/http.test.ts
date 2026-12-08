@@ -17,6 +17,7 @@ beforeAll(async () => {
       password: 'secret',
     },
     http: { host: '127.0.0.1', port: 1, authToken: 'test-token' },
+    tools: { toolsets: ['core', 'discovery', 'attachments'] },
   });
   config.http.port = 0;
   running = await startHttpServer(createAppContext(config, silentLogger()));
@@ -70,6 +71,8 @@ describe('streamable http transport', () => {
         'get_account_info',
         'test_connection',
         'download_attachment',
+        'update_draft',
+        'send_draft',
       ]);
       const result = await client.callTool({ name: 'get_account_info', arguments: {} });
       expect(result.structuredContent).toMatchObject({ transport: 'http' });

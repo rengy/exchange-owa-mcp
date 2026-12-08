@@ -18,7 +18,7 @@ export const sendDraftTool: ToolDefinition = {
   description:
     'Send a draft that the user has already reviewed in OWA. Irreversible. ' +
     'Use only after the user explicitly confirms sending this draft.',
-  toolset: 'mailbox',
+  toolset: 'core',
   minMode: 'standard',
   inputSchema,
   outputSchema,

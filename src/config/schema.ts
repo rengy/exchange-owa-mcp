@@ -49,7 +49,7 @@ export const httpSectionSchema = z.object({
 
 export const toolsSectionSchema = z.object({
   mode: z.enum(MODES).default('standard'),
-  toolsets: z.array(z.enum(TOOLSETS)).default(['core', 'discovery', 'attachments']),
+  toolsets: z.array(z.enum(TOOLSETS)).default(['core', 'attachments']),
 });
 
 export const attachmentsSectionSchema = z.object({

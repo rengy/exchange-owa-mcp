@@ -311,7 +311,7 @@ CLI 参数（完整表见 §8.4）：
 --port <n>                          默认 3000
 --path <p>                          默认 /mcp
 --config <file>                     默认 ~/.config/exchange-owa-mcp/config.json（存在才读）
---toolsets <list>                   默认 core,discovery,attachments
+--toolsets <list>                   默认 core,attachments
 --mode <read-only|standard|full>    默认 standard
 --log-level / --log-format / --timezone / --timeout-ms / --concurrency
 --auth-token-env <VAR> | --auth-token
@@ -473,7 +473,7 @@ const attachmentInput = z.object({
 | `update_draft` `send_draft` `create_folder` `rename_folder` `move_emails` `mark_emails` | — | ✓ | ✓ | mailbox |
 | `delete_emails` `delete_folder` `empty_folder` | — | — | ✓ | mailbox |
 
-默认：`--mode standard --toolsets core,discovery,attachments` → **10 个工具**，足够日常；
+默认：`--mode standard --toolsets core,attachments` → **8 个工具**，足够日常；
 需要移动/标记/文件夹时显式开 `mailbox`，需要删除时再开 `full`。
 `--print-tools` 输出实际注册清单，便于排查"为什么工具不见了"。
 
@@ -716,7 +716,7 @@ CLI 参数  >  环境变量  >  配置文件  >  默认值
 | `EWS_MCP_AUTH_TOKEN` | 空 | Bearer 令牌；非回环监听时必填 |
 | `EWS_MCP_ALLOWED_HOSTS` | 空 | Host 白名单（逗号分隔） |
 | `EWS_MCP_CORS_ORIGINS` | 空 | CORS 允许来源 |
-| `EWS_MCP_TOOLSETS` | `core,discovery,attachments` | 工具分组 |
+| `EWS_MCP_TOOLSETS` | `core,attachments` | 工具分组 |
 | `EWS_MCP_MODE` | `standard` | `read-only/standard/full` |
 | `EWS_MCP_TIMEZONE` | `Asia/Shanghai` | 解释与展示时区 |
 | `EWS_MCP_TIMEOUT_MS` | `30000` | 单次 EWS 调用超时 |
@@ -1043,7 +1043,7 @@ CLI 参数  >  环境变量  >  配置文件  >  默认值
 
 - 工具：剩余 12 个全部落地（`list_folders` / `resolve_recipients` / `download_attachment` /
   `update_draft` / `send_draft` / `create_folder` / `rename_folder` / `delete_folder` /
-  `empty_folder` / `move_emails` / `mark_emails` / `delete_emails`），默认 10 个、`full` 19 个。
+  `empty_folder` / `move_emails` / `mark_emails` / `delete_emails`），默认 8 个、`full` 19 个。
 - 引擎：新增 folders-admin / recipients / downloads / drafts-admin / bulk 五个模块；
   `MailEngine` 扩展到 15 个方法。
 - 关键适配：
@@ -1066,7 +1066,7 @@ CLI 参数  >  环境变量  >  配置文件  >  默认值
 | R4 | 邮件正文/附件撑爆模型上下文 | 高 | 中 | 列表不返回正文；正文默认截断；附件只回路径/链接 | 单次响应 > 50KB |
 | R5 | 误发邮件 | 中 | 高 | `delivery` 必填 + 注解 + instructions 复述 + 可选 elicitation + 域名白名单 | 用户投诉误发 |
 | R6 | npx 冷启动慢（生产依赖约 70MB，首次下载约 9MB） | 中 | 低 | 文档推荐全局安装；CI 预热缓存；Docker 镜像移除 npm 层可再省约 30MB | 首次调用 > 20s |
-| R7 | 工具过多导致模型选错 | 中 | 中 | 默认只开 10 个工具，`full` 才 19 个；命名收敛；描述写清"何时用/何时不用" | 工具选择错误率上升 |
+| R7 | 工具过多导致模型选错 | 中 | 中 | 默认只开 8 个工具，`full` 才 19 个；命名收敛；描述写清"何时用/何时不用" | 工具选择错误率上升 |
 | R8 | 附件 base64 经 JSON-RPC 传输膨胀 33% | 中 | 低 | 默认 25MB 上限；远程优先 `resource_link`；文档建议本地 stdio 用 `path` | 大附件场景超时 |
 | R9 | 2024-11-05 纯 SSE 客户端无法连接 | 低 | 低 | 文档说明；必要时网关层转换 | 旧客户端接入失败 |
 

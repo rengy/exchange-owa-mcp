@@ -18,20 +18,20 @@ function makeConfig(overrides: Partial<AppConfig['tools']> = {}): AppConfig {
 describe('tool selection', () => {
   it('registers discovery tools in read-only mode', () => {
     const names = selectTools(makeConfig({ mode: 'read-only' })).map((tool) => tool.name);
-    expect(names).toEqual([
-      'list_emails',
-      'get_email',
-      'list_folders',
-      'resolve_recipients',
-      'get_account_info',
-      'test_connection',
-      'download_attachment',
-    ]);
+    expect(names).toEqual(['list_emails', 'get_email', 'download_attachment']);
   });
 
   it('filters by toolset', () => {
     const core = selectTools(makeConfig({ toolsets: ['core'] })).map((tool) => tool.name);
-    expect(core).toEqual(['list_emails', 'get_email', 'send_email', 'send_reply', 'send_forward']);
+    expect(core).toEqual([
+      'list_emails',
+      'get_email',
+      'send_email',
+      'send_reply',
+      'send_forward',
+      'update_draft',
+      'send_draft',
+    ]);
     expect(selectTools(makeConfig({ toolsets: ['attachments'] })).map((tool) => tool.name)).toEqual([
       'download_attachment',
     ]);
@@ -39,8 +39,9 @@ describe('tool selection', () => {
 
   it('keeps read-only tools available in full mode', () => {
     const names = selectTools(makeConfig({ mode: 'full' })).map((tool) => tool.name);
-    expect(names).toContain('get_account_info');
-    expect(names).toContain('test_connection');
+    expect(names).toContain('list_emails');
+    expect(names).toContain('download_attachment');
+    expect(names).toContain('delete_emails');
   });
 
   it('exposes all 19 tools in full mode with every toolset', () => {
@@ -55,7 +56,7 @@ describe('tool selection', () => {
 
   it('emits a stable manifest', () => {
     const manifest = toolManifest(makeConfig());
-    expect(manifest).toHaveLength(10);
+    expect(manifest).toHaveLength(8);
     expect(manifest[0]).toMatchObject({
       name: 'list_emails',
       toolset: 'core',

@@ -28,7 +28,7 @@ export const updateDraftTool: ToolDefinition = {
   description:
     'Modify an existing draft: recipients (append or replace), subject, body, and add/remove attachments. ' +
     'Only drafts can be updated; use send_draft when the user has reviewed it.',
-  toolset: 'mailbox',
+  toolset: 'core',
   minMode: 'standard',
   inputSchema,
   outputSchema,

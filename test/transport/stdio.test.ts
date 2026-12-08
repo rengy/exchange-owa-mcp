@@ -13,6 +13,7 @@ const env = {
   EWS_MCP_EMAIL: 'user@example.com',
   EWS_MCP_PASSWORD: 'secret',
   EWS_MCP_LOG_LEVEL: 'error',
+  EWS_MCP_TOOLSETS: 'core,discovery,attachments',
 } as Record<string, string>;
 
 describe('stdio transport', () => {
@@ -39,6 +40,8 @@ describe('stdio transport', () => {
         'get_account_info',
         'test_connection',
         'download_attachment',
+        'update_draft',
+        'send_draft',
       ]);
 
       const result = await client.callTool({ name: 'get_account_info', arguments: {} });

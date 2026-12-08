@@ -6,9 +6,9 @@
 > 基于 Model Context Protocol (MCP) 的 Exchange 邮件服务。通过 Exchange Web Services (EWS)
 > 为 LLM / Agent 提供受控的邮件读写、附件处理与邮箱管理能力。
 
-**当前状态：M3 已实现**（19 个工具全部完成）：5 个核心邮件工具、4 个发现工具、
-1 个附件下载工具、9 个邮箱管理工具。`mode=full` 注册全部 19 个；默认 `standard`
-注册 10 个（core + discovery + attachments）。
+**当前状态：M3 已实现**（19 个工具全部完成）：8 个 core 工具、4 个 discovery 工具、
+1 个 attachments 工具、6 个 mailbox 工具。`mode=full` 注册全部 19 个；默认 `standard`
+且 toolsets 为 `core,attachments` 时注册 **8 个**。
 
 ## 快速开始
 
@@ -71,7 +71,7 @@ Streamable HTTP：
 }
 ```
 
-## 核心工具（M2）
+## 核心工具（core，8）
 
 | 工具 | 作用 | 关键点 |
 |:---|:---|:---|
@@ -80,18 +80,19 @@ Streamable HTTP：
 | `send_email` | 新建邮件 | **必填 `delivery`**：`draft` 存草稿 / `send` 立即投递 |
 | `send_reply` | 回复/全部回复 | 同上；引用由 Exchange 生成 |
 | `send_forward` | 转发 | 同上；原邮件附件由 Exchange 保留 |
+| `update_draft` | 修改草稿 | 收件人/主题/正文/附件增删 |
+| `send_draft` | 发送已审阅草稿 | 不可撤销 |
+| `delete_emails` | 批量删除邮件 | 软删/硬删；仅 `full` |
 
-## 邮箱管理工具（M3）
+## 邮箱管理工具（mailbox，6）
 
 | 工具 | 作用 |
 |:---|:---|
 | `list_folders` | 列出文件夹树、未读/总数、well-known 别名 |
 | `resolve_recipients` | 用姓名/别名解析确切邮箱 |
 | `download_attachment` | 按 ID/名称下载附件，支持落盘或 base64 |
-| `update_draft` | 修改草稿收件人/主题/正文/附件 |
-| `send_draft` | 发送已审阅草稿 |
 | `create_folder` / `rename_folder` / `delete_folder` / `empty_folder` | 文件夹管理（删除/清空仅 `full`） |
-| `move_emails` / `mark_emails` / `delete_emails` | 批量移动、标记、删除（删除仅 `full`） |
+| `move_emails` / `mark_emails` | 批量移动、标记 |
 
 - `delivery` **没有默认值**，Agent 必须显式选择；`send` 不可撤销，建议默认用 `draft`。
 - 撰写类工具失败不重试；返回 `retryable:false`，并提示到「已发送/发件箱」核对。
@@ -115,7 +116,7 @@ Streamable HTTP：
 | `EWS_MCP_VERIFY_SSL` | 默认 `true`；设为 `false` 才跳过证书校验 |
 | `EWS_MCP_CA_FILE` | 自定义 CA（PEM） |
 | `EWS_MCP_MODE` | `read-only` / `standard` / `full` |
-| `EWS_MCP_TOOLSETS` | `core,discovery,attachments,mailbox` |
+| `EWS_MCP_TOOLSETS` | 可选 `core,discovery,attachments,mailbox`；默认 `core,attachments` |
 | `EWS_MCP_TRANSPORT` | `stdio` / `http` |
 | `EWS_MCP_AUTH_TOKEN` | HTTP Bearer 令牌 |
 | `EWS_MCP_ALLOWED_UPLOAD_DIRS` | 附件本地路径白名单（逗号分隔）；stdio 默认 `~,cwd`，HTTP 默认空 |
