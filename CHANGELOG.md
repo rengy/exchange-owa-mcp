@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.6 (2026-12-08)
+
+- 修复 HTML 清洗丢失表格结构的问题：保留 `colspan` / `rowspan` / `colgroup` / `col` /
+  `caption` / `tfoot`，以及 `cellpadding`、`cellspacing`、`bgcolor`、`align`、`valign`、
+  `scope`、`width`、`height` 等邮件排版属性。
+- 传入完整 HTML 文档时自动只取 `<body>`，不再把 `<title>` / `<head>` 文本混入正文。
+- 新增 HTML 清洗回归测试；总计 39 个用例。
+
 ## 0.1.5 (2026-12-08)
 
 - 默认 toolsets 调整为 **core + discovery + attachments**：`standard` 默认注册 **12 个**，

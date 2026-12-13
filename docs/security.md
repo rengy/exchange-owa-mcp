@@ -45,3 +45,10 @@ npm audit --audit-level=high
 1. Settings → Code security and analysis：启用 **Dependabot alerts** 与 **Dependabot security updates**。
 2. Settings → Rules：为 `main` 增加 ruleset，要求 PR、CI/Security 检查通过后再合并。
 3. Settings → Secrets and variables → Actions → Variables：删除遗留变量 `ENABLE_DEPENDENCY_REVIEW`。
+
+## HTML 清洗边界
+
+- 使用标签/属性 allowlist，仅保留邮件正文所需的安全子集；`script`、事件属性、`iframe`、表单、`data:` URL 等会被移除。
+- 表格结构属性（`colspan`、`rowspan`、`colgroup`、`col`、`cellpadding`、`bgcolor` 等）显式放行。
+- 传入完整 HTML 文档时只清洗 `<body>` 内容，`<head>` / `<title>` 不会混入正文。
+- `<style>` 块、`class` 选择器、Outlook 命名空间标签与条件注释仍不支持；内联 `style` 目前保留，未做 CSS 属性级清洗。

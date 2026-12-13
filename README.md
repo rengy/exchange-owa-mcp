@@ -96,7 +96,7 @@ Streamable HTTP：
 
 - `delivery` **没有默认值**，Agent 必须显式选择；`send` 不可撤销，建议默认用 `draft`。
 - 撰写类工具失败不重试；返回 `retryable:false`，并提示到「已发送/发件箱」核对。
-- HTML 正文会先经 `sanitize-html` 清洗（去 `script`/事件属性/危险协议）。
+- HTML 正文会先经 `sanitize-html` 清洗（去 `script`/事件属性/危险协议），保留表格结构（`colspan`/`colgroup` 等）；整文档只取 `<body>`。
 - 附件入参见 [tools.md §2.5](./docs/tools.md)：`path` 与 `content_base64` 二选一；
   `path` 必须位于 `EWS_MCP_ALLOWED_UPLOAD_DIRS` 内（stdio 默认 `[~, cwd]`，HTTP 默认禁用）。
 - 默认 `mode=standard` 注册 7 个工具：5 个 core + `get_account_info` / `test_connection`。
