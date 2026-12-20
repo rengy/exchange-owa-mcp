@@ -17,7 +17,7 @@ export const emptyFolderTool: ToolDefinition = {
   title: 'Empty folder',
   description:
     'Permanently delete all items in a folder, optionally including subfolders. Cannot be undone. ' +
-    'Restate the folder path and scope before calling.',
+    'Use only when the user explicitly asks to empty this folder; restate the folder path and scope before calling.',
   toolset: 'mailbox',
   minMode: 'full',
   inputSchema,

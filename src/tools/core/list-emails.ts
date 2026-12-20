@@ -7,9 +7,18 @@ import type { ToolDefinition } from '../types.js';
 
 const inputSchema = z
   .object({
-    folders: z.array(z.string().min(1)).min(1).max(10).default(['inbox']),
-    start_date: z.string().min(10).optional().describe('起始时间（YYYY-MM-DD 或 RFC 3339）'),
-    end_date: z.string().min(10).optional().describe('结束时间（含当日）'),
+    folders: z
+      .array(z.string().min(1))
+      .min(1)
+      .max(10)
+      .default(['inbox'])
+      .describe('文件夹；支持 inbox/sent/drafts/deleted/junk/outbox 别名或 /Inbox/... 路径'),
+    start_date: z.string().min(10).optional().describe('起始时间（YYYY-MM-DD 按服务时区，或 RFC 3339）'),
+    end_date: z
+      .string()
+      .min(10)
+      .optional()
+      .describe('结束时间（含当日；YYYY-MM-DD 按服务时区，或 RFC 3339）'),
     senders: z.array(emailAddress).min(1).optional().describe('发件人邮箱，OR 关系'),
     subject_contains: z.array(z.string().min(1)).min(1).optional().describe('主题子串，OR 关系'),
     query: z.string().min(1).optional().describe('AQS 全文检索；不能与结构化过滤同时使用'),

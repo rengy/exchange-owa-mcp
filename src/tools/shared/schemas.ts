@@ -10,9 +10,15 @@ export const emailAddress = z
   .max(320)
   .refine((value) => EMAIL_PATTERN.test(value), { message: '非法邮箱地址' });
 
-export const delivery = z.enum(['draft', 'send']).describe('draft=保存到草稿箱；send=立即投递（不可撤销）');
+export const delivery = z
+  .enum(['draft', 'send'])
+  .describe(
+    'draft=保存到草稿箱；send=立即投递（不可撤销）。send 前先向用户复述收件人、主题与附件数量并确认；用户未明确要求发送时使用 draft',
+  );
 
 export const bodyType = z.enum(['html', 'text']).default('html');
+
+export { HTML_BODY_NOTE } from '../../security/html.js';
 
 export const attachmentInput = z
   .object({

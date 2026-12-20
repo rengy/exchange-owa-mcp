@@ -245,6 +245,7 @@ M3 实际注册：默认 12 个，`mode=full` 19 个。
 
 - **Toolset**：core ｜ **注解**：写、非破坏、非幂等、openWorld
 - **对应技能**：`create-draft`（`delivery="draft"`）/ `send`（`delivery="send"`）
+- **HTML 正文规范**：写入前严格校验；不符合规范时直接返回 `INVALID_ARGUMENT`，错误中会列出具体违规项与完整规范。样式须写在元素的 `style="..."` 上（字体、字号等放在包裹元素上），详见 `body` 参数说明。
 
 **入参**
 
@@ -386,7 +387,7 @@ EWS：`ExchangeService.ResolveName(name, ...)`，单次最多 20 个。
   "toolsets": ["core", "discovery", "attachments"],
   "registered_tools": 12,
   "timezone": "Asia/Shanghai",
-  "version": "0.1.5"
+  "version": "0.1.7"
 }
 ```
 

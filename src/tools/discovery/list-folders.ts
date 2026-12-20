@@ -4,7 +4,11 @@ import { formatFolderList } from '../shared/text-format.js';
 import type { ToolDefinition } from '../types.js';
 
 const inputSchema = z.object({
-  parent: z.string().min(1).default('/'),
+  parent: z
+    .string()
+    .min(1)
+    .default('/')
+    .describe('父路径；支持 inbox/sent/drafts/deleted/junk/outbox 别名或 /Inbox/... 路径'),
   depth: z.number().int().min(1).max(3).default(1),
   include_counts: z.boolean().default(true),
 });

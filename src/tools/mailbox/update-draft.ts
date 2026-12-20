@@ -1,16 +1,16 @@
 import { z } from 'zod';
 import { ok } from '../shared/result.js';
-import { attachmentInput, emailAddress, toComposeAttachments } from '../shared/schemas.js';
+import { attachmentInput, emailAddress, HTML_BODY_NOTE, toComposeAttachments } from '../shared/schemas.js';
 import type { ToolDefinition } from '../types.js';
 
 const inputSchema = z.object({
-  draft_id: z.string().min(10),
+  draft_id: z.string().min(10).describe('从 send_email(delivery="draft") 返回的 draft_id，原样传入'),
   to: z.array(emailAddress).max(100).optional(),
   cc: z.array(emailAddress).max(100).optional(),
   bcc: z.array(emailAddress).max(100).optional(),
   replace_recipients: z.boolean().default(false),
   subject: z.string().max(255).optional(),
-  body: z.string().max(1_000_000).optional(),
+  body: z.string().max(1_000_000).optional().describe(HTML_BODY_NOTE),
   body_type: z.enum(['html', 'text']).optional(),
   attachments_add: z.array(attachmentInput).max(20).optional(),
   attachments_remove: z.array(z.string().min(1)).max(20).optional(),

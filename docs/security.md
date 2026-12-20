@@ -48,7 +48,7 @@ npm audit --audit-level=high
 
 ## HTML 清洗边界
 
-- 使用标签/属性 allowlist，仅保留邮件正文所需的安全子集；`script`、事件属性、`iframe`、表单、`data:` URL 等会被移除。
+- 发送 HTML 正文前按标签/属性 allowlist 严格校验；出现白名单外标签/属性、`<style>`、`<script>`、`class`、事件属性、危险 URL 或 HTML 注释时，直接返回 `INVALID_ARGUMENT` 并列出规范，不会静默过滤。
 - 表格结构属性（`colspan`、`rowspan`、`colgroup`、`col`、`cellpadding`、`bgcolor` 等）显式放行。
-- 传入完整 HTML 文档时只清洗 `<body>` 内容，`<head>` / `<title>` 不会混入正文。
-- `<style>` 块、`class` 选择器、Outlook 命名空间标签与条件注释仍不支持；内联 `style` 目前保留，未做 CSS 属性级清洗。
+- 传入完整 HTML 文档时只取 `<body>` 正文；`html/head/body/meta/title` 包装及其属性会被忽略，但 `<head>` 中的 `<style>`/`<script>` 仍会被拒绝。
+- 内联 `style` 保留，未做 CSS 属性级清洗；`class`、Outlook 命名空间标签与条件注释不支持。

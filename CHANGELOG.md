@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.7 (2026-12-20)
+
+- 简化 MCP server instructions：只说明 MCP 用途、适用场景与安全边界，不再承载操作细节。
+- 发送/删除类规则迁移到工具描述与参数说明（`delivery`、`message_id`/`draft_id`、文件夹别名、破坏性操作确认等）。
+- HTML 正文改为严格校验：包含 `<style>`、`<script>`、`class`、`id`、事件属性、危险 URL、HTML 注释或白名单外标签/属性时直接返回 `INVALID_ARGUMENT`，错误中列出违规项与完整规范，不再静默过滤。
+- 保留表格结构属性（`colspan`/`colgroup`/`cellpadding` 等）与内联 `style`；完整 HTML 文档只取 `<body>`，`<head>` 中的 `<style>`/`<script>` 也会被拒绝。
+- 测试更新为 9 个测试文件 / 44 个用例。
+
 ## 0.1.6 (2026-12-08)
 
 - 修复 HTML 清洗丢失表格结构的问题：保留 `colspan` / `rowspan` / `colgroup` / `col` /

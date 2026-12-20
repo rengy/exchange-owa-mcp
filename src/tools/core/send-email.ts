@@ -1,7 +1,14 @@
 import { z } from 'zod';
 import { composeToStructured, composeToText } from '../shared/email-dto.js';
 import { ok } from '../shared/result.js';
-import { attachmentInput, bodyType, composeResultSchema, delivery, emailAddress } from '../shared/schemas.js';
+import {
+  attachmentInput,
+  bodyType,
+  composeResultSchema,
+  delivery,
+  emailAddress,
+  HTML_BODY_NOTE,
+} from '../shared/schemas.js';
 import type { ToolDefinition } from '../types.js';
 
 const inputSchema = z.object({
@@ -10,7 +17,7 @@ const inputSchema = z.object({
   cc: z.array(emailAddress).max(100).optional(),
   bcc: z.array(emailAddress).max(100).optional(),
   subject: z.string().min(1).max(255),
-  body: z.string().min(1).max(1_000_000),
+  body: z.string().min(1).max(1_000_000).describe(HTML_BODY_NOTE),
   body_type: bodyType,
   importance: z.enum(['low', 'normal', 'high']).optional(),
   request_read_receipt: z.boolean().default(false),

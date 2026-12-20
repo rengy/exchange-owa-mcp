@@ -5,7 +5,7 @@ import { formatEmailDetail } from '../shared/text-format.js';
 import type { ToolDefinition } from '../types.js';
 
 const inputSchema = z.object({
-  message_id: z.string().min(10).describe('list_emails 返回的 message_id'),
+  message_id: z.string().min(10).describe('从 list_emails 获取的 message_id，原样传入，不要构造'),
   body_format: z.enum(['text', 'html', 'both']).default('text'),
   max_body_chars: z.number().int().min(500).max(100_000).default(20_000),
   include_headers: z.boolean().default(false),

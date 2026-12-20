@@ -5,7 +5,10 @@ import type { ToolDefinition } from '../types.js';
 
 const inputSchema = z
   .object({
-    message_id: z.string().min(10),
+    message_id: z
+      .string()
+      .min(10)
+      .describe('附件所属邮件的 message_id（从 list_emails/get_email 原样获取，不要构造）'),
     attachment_id: z.string().min(1).optional(),
     attachment_name: z.string().min(1).optional(),
     save_path: z.string().min(1).optional(),

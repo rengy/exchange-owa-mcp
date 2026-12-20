@@ -68,18 +68,49 @@ function expectCode(fn: () => Promise<unknown>, code: string): Promise<void> {
 }
 
 describe('MailService.compose', () => {
-  it('sanitizes HTML and forwards draft delivery', async () => {
+  it('forwards valid HTML and draft delivery', async () => {
     const { mail, engine } = service();
     const result = await mail.compose({
       kind: 'new',
       delivery: 'draft',
       to: ['user@example.com'],
       subject: 'hello',
-      body: '<p onclick="steal()">hi</p><script>alert(1)</script>',
+      body: '<p style="color:red">hi</p>',
       bodyType: 'html',
     });
     expect(result.delivery).toBe('draft');
-    expect(engine.composeRequests[0]?.body).toBe('<p>hi</p>');
+    expect(engine.composeRequests[0]?.body).toBe('<p style="color:red">hi</p>');
+  });
+
+  it('rejects HTML that contains content which would be filtered', async () => {
+    const { mail, engine } = service();
+    await expectCode(
+      () =>
+        mail.compose({
+          kind: 'new',
+          delivery: 'draft',
+          to: ['user@example.com'],
+          subject: 'hello',
+          body: '<p onclick="steal()">hi</p><script>alert(1)</script>',
+          bodyType: 'html',
+        }),
+      'INVALID_ARGUMENT',
+    );
+    expect(engine.composeRequests).toHaveLength(0);
+  });
+
+  it('rejects invalid HTML when updating a draft', async () => {
+    const { mail } = service();
+    await expectCode(
+      () =>
+        mail.updateDraft({
+          draftId: 'draft-1',
+          replaceRecipients: false,
+          body: '<p class="x">hi</p>',
+          bodyType: 'html',
+        }),
+      'INVALID_ARGUMENT',
+    );
   });
 
   it('rejects malformed recipients', async () => {

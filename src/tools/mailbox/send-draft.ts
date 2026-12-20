@@ -3,7 +3,7 @@ import { ok } from '../shared/result.js';
 import type { ToolDefinition } from '../types.js';
 
 const inputSchema = z.object({
-  draft_id: z.string().min(10),
+  draft_id: z.string().min(10).describe('从 send_email(delivery="draft") 返回的 draft_id，原样传入'),
 });
 
 const outputSchema = z.object({

@@ -19,7 +19,7 @@ export const deleteEmailsTool: ToolDefinition = {
   title: 'Delete emails',
   description:
     'Delete up to 100 emails. permanent=false moves them to Deleted Items; permanent=true is irreversible. ' +
-    'Restate the message ids and permanence before calling.',
+    'Use only when the user explicitly asks to delete these emails; restate the message ids and permanence before calling.',
   toolset: 'core',
   minMode: 'full',
   inputSchema,

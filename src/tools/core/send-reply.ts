@@ -1,13 +1,23 @@
 import { z } from 'zod';
 import { composeToStructured, composeToText } from '../shared/email-dto.js';
 import { ok } from '../shared/result.js';
-import { attachmentInput, bodyType, composeResultSchema, delivery, emailAddress } from '../shared/schemas.js';
+import {
+  attachmentInput,
+  bodyType,
+  composeResultSchema,
+  delivery,
+  emailAddress,
+  HTML_BODY_NOTE,
+} from '../shared/schemas.js';
 import type { ToolDefinition } from '../types.js';
 
 const inputSchema = z.object({
-  message_id: z.string().min(10),
+  message_id: z
+    .string()
+    .min(10)
+    .describe('要回复的邮件 message_id（从 list_emails/get_email 原样获取，不要构造）'),
   delivery,
-  body: z.string().min(1).max(1_000_000),
+  body: z.string().min(1).max(1_000_000).describe(HTML_BODY_NOTE),
   body_type: bodyType,
   reply_all: z.boolean().default(false),
   additional_to: z.array(emailAddress).max(50).optional(),

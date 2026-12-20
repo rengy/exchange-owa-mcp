@@ -10,7 +10,7 @@ export const deleteFolderTool: ToolDefinition = {
   title: 'Delete folder',
   description:
     'Permanently delete a non-system folder. Non-empty folders require recursive=true. ' +
-    'This cannot be undone; restate the folder path before calling.',
+    'Use only when the user explicitly asks to delete this folder; this cannot be undone; restate the folder path before calling.',
   toolset: 'mailbox',
   minMode: 'full',
   inputSchema,
