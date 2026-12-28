@@ -52,3 +52,35 @@ npm audit --audit-level=high
 - 表格结构属性（`colspan`、`rowspan`、`colgroup`、`col`、`cellpadding`、`bgcolor` 等）显式放行。
 - 传入完整 HTML 文档时只取 `<body>` 正文；`html/head/body/meta/title` 包装及其属性会被忽略，但 `<head>` 中的 `<style>`/`<script>` 仍会被拒绝。
 - 内联 `style` 保留，未做 CSS 属性级清洗；`class`、Outlook 命名空间标签与条件注释不支持。
+
+## 剩余 moderate 依赖跟踪（2026-12-28）
+
+当前仓库与消费者安装审计均无 high/critical；剩余 moderate 为 `uuid <11.1.1`
+（GHSA-w5hq-g745-h8pq），依赖链：
+
+```text
+ews-javascript-api@0.15.3
+├─ uuid@9.0.1（^9.0.1）
+└─ @azure/msal-node@2.16.3（^2.6.5）
+   └─ uuid@8.3.2（^8.3.0）
+```
+
+- `ews-javascript-api@0.15.3` 已是 npm 最新版（2024-05-13 发布）；上游 master 仍为
+  `0.15.3`，依赖范围仍是 `uuid ^9.0.1` / `@azure/msal-node ^2.9.2`，暂无兼容修复版本。
+- `uuid` 修复版本为 `>=11.1.1`，超出 EWS 的 `^9` 与 MSAL 2.x 的 `^8` 主版本范围；
+  升级 `@azure/msal-node` 到 7.x 或跨主版本覆盖 `uuid` 均需完整验证 OAuth/EWS 流程。
+- 代码路径核实：EWS（`Guid.NewGuid`）与 MSAL（`GuidGenerator.generateGuid`）都只调用
+  `uuid.v4()`；公告描述的问题位于 `uuid` 的 v3/v5/v6 在传入 `buf` 时的边界检查，
+  当前调用路径不涉及，因此实际可利用性低。
+- 不通过 `overrides` 强行升级 `uuid`：npm overrides 不会传递给作为依赖安装该包的消费者，
+  且跨主版本可能破坏 OAuth/EWS 行为。
+
+复查命令：
+
+```bash
+npm audit --audit-level=high
+npm ls uuid @azure/msal-node ews-javascript-api
+npm view ews-javascript-api version time.modified
+```
+
+上游发布新版本或公告影响范围变化时再评估升级。
