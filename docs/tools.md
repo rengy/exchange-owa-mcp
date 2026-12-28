@@ -387,7 +387,7 @@ EWS：`ExchangeService.ResolveName(name, ...)`，单次最多 20 个。
   "toolsets": ["core", "discovery", "attachments"],
   "registered_tools": 12,
   "timezone": "Asia/Shanghai",
-  "version": "0.1.7"
+  "version": "0.1.8"
 }
 ```
 

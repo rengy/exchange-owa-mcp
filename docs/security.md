@@ -8,7 +8,7 @@
 | `Dependency review` | 仅 PR：对比依赖变更 | 新增 high/critical 漏洞 |
 | `npm audit` | 安装后执行 `npm audit --audit-level=high` | high/critical 漏洞 |
 
-当前已知 moderate 漏洞来自 `ews-javascript-api` 的间接依赖（`uuid` 等），无 high/critical；升级该库前先跑完整验收。
+当前剩余 3 个 moderate 漏洞来自 `ews-javascript-api` 的间接依赖（`uuid` / `@azure/msal-node`），无 high/critical；`html-to-text` 的 `htmlparser2` 通过 `overrides` 固定到 `12.0.0`（`domutils@4.1.2`），用于移除 high 漏洞链。升级 `ews-javascript-api` 前先跑完整验收。
 
 本地检查：
 

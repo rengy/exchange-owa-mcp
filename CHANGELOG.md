@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.8 (2026-12-28)
+
+- 修复 Security 定时扫描的 `npm audit` 失败：在 `package.json` 增加 `overrides`，将 `html-to-text` 的 `htmlparser2` 固定到 `12.0.0`，使用已修复的 `domutils@4.1.2`，移除 3 个 high 漏洞。
+- 通过 `npm audit fix` 将 `hono` 从 `4.13.24` 升至 `4.13.28`。
+- 当前仅余 3 个 moderate（`ews-javascript-api` 间接依赖 `uuid` / `@azure/msal-node`），无 high/critical；`npm audit --audit-level=high` 通过。
+
 ## 0.1.7 (2026-12-20)
 
 - 简化 MCP server instructions：只说明 MCP 用途、适用场景与安全边界，不再承载操作细节。

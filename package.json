@@ -1,6 +1,6 @@
 {
   "name": "exchange-owa-mcp",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "MCP server for on-premises Exchange (EWS): 19 mail, attachment and mailbox tools",
   "author": "rengy",
   "type": "module",
@@ -51,6 +51,11 @@
     "mime-types": "^3.0.2",
     "sanitize-html": "^2.18.2",
     "zod": "^4.2.0"
+  },
+  "overrides": {
+    "html-to-text": {
+      "htmlparser2": "12.0.0"
+    }
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
