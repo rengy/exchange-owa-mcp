@@ -1,6 +1,6 @@
 {
   "name": "exchange-owa-mcp",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "MCP server for on-premises Exchange (EWS): 19 mail, attachment and mailbox tools",
   "author": "rengy",
   "type": "module",
@@ -47,21 +47,15 @@
     "@modelcontextprotocol/server": "^2.4.0",
     "ews-javascript-api": "0.15.3",
     "express": "^5.2.1",
-    "html-to-text": "^10.0.1",
+    "htmlparser2": "^12.0.0",
     "mime-types": "^3.0.2",
     "sanitize-html": "^2.18.2",
     "zod": "^4.2.0"
-  },
-  "overrides": {
-    "html-to-text": {
-      "htmlparser2": "12.0.0"
-    }
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
     "@modelcontextprotocol/client": "^2.4.0",
     "@types/express": "^5.0.6",
-    "@types/html-to-text": "^9.0.4",
     "@types/mime-types": "^3.0.1",
     "@types/node": "^22.0.0",
     "@types/sanitize-html": "^2.16.2",

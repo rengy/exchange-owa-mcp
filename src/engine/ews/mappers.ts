@@ -1,4 +1,3 @@
-import { convert } from 'html-to-text';
 import type {
   AttachmentMeta,
   BodyFormat,
@@ -7,6 +6,7 @@ import type {
   EmailSummary,
   Importance,
 } from '../mail-engine.js';
+import { htmlToText } from './html-to-text.js';
 import type { EwsAddress, EwsAttachment, EwsCollection, EwsMessage } from './types.js';
 
 export function safeGet<T>(getter: () => T, fallback: T): T {
@@ -106,7 +106,7 @@ export function mapBody(item: EwsMessage, format: BodyFormat, maxChars: number):
   const html = safeGet(() => item.Body?.Text ?? '', '');
   let text = safeGet(() => item.TextBody?.Text ?? '', '');
   if (!text && html) {
-    text = convert(html, { wordwrap: false });
+    text = htmlToText(html);
   }
 
   const result: BodyResult = { truncated: false, chars: Math.max(text.length, html.length) };

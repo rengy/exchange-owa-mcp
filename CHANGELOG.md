@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.9 (2026-12-28)
+
+- 移除 `html-to-text` 依赖，改为内部 HTML 转文本实现（`src/engine/ews/html-to-text.ts`，基于 `htmlparser2@12.0.0` / `domutils@4.1.2`），消费者安装该包时也不再解析到存在 high 漏洞的依赖链。
+- 移除 0.1.8 中仅对仓库根生效的 `npm overrides`。
+- 当前审计剩余 3 个 moderate（`ews-javascript-api` 间接依赖 `uuid` / `@azure/msal-node`），无 high/critical。
+- 新增 HTML 转文本单元测试；总计 10 个测试文件 / 47 个用例。
+
 ## 0.1.8 (2026-12-28)
 
 - 修复 Security 定时扫描的 `npm audit` 失败：在 `package.json` 增加 `overrides`，将 `html-to-text` 的 `htmlparser2` 固定到 `12.0.0`，使用已修复的 `domutils@4.1.2`，移除 3 个 high 漏洞。

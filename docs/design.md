@@ -956,7 +956,7 @@ CLI 参数  >  环境变量  >  配置文件  >  默认值
 ```
 
 - 依赖：`@modelcontextprotocol/server` `@modelcontextprotocol/node` `@modelcontextprotocol/express`
-  `express` `zod` `ews-javascript-api@0.15.3`（精确版本）`sanitize-html` `html-to-text`。
+  `express` `zod` `ews-javascript-api@0.15.3`（精确版本）`sanitize-html` `htmlparser2`。
 - 开发依赖：`typescript` `tsx` `vitest` `@vitest/coverage-v8` `nock` `supertest` `@biomejs/biome`。
 - 不引入 `@modelcontextprotocol/server-legacy`。
 - `overrides`：对 `axios` / `@xmldom/xmldom` / `@azure/msal-node` 等传递依赖锁定到 `npm audit` 确认的修复版本

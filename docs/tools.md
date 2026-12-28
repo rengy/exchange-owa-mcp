@@ -236,7 +236,7 @@ M3 实际注册：默认 12 个，`mode=full` 19 个。
 }
 ```
 
-- `body.text` 缺失时由 HTML 转文本（`html-to-text`）补齐。
+- `body.text` 缺失时由内部 HTML 转文本实现补齐（基于 `htmlparser2`）。
 - 正文超限：截断并 `truncated: true`，`chars` 为原始长度。
 
 ---
@@ -387,7 +387,7 @@ EWS：`ExchangeService.ResolveName(name, ...)`，单次最多 20 个。
   "toolsets": ["core", "discovery", "attachments"],
   "registered_tools": 12,
   "timezone": "Asia/Shanghai",
-  "version": "0.1.8"
+  "version": "0.1.9"
 }
 ```
 
